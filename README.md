@@ -44,6 +44,7 @@ docs/
   fr/                    French content (default language)
     index.md
     CRA-Dev-0X-*.md
+    cas-d-ecole/         case studies, for executives
     ressources/          in-depth articles
   en/                    English content (same paths as fr/)
 examples/

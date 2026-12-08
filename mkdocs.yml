@@ -24,6 +24,8 @@ nav:
       - "Évaluer les risques": fr/CRA-Dev-07-Evaluation-Risques.md
       - "Modbus ne demande pas qui parle": fr/CRA-Dev-08-Modbus-TLS.md
       - "Qui a fait quoi, et quand": fr/CRA-Dev-09-Security-Logs.md
+  - "Cas d'école":
+      - "Fabricant suisse, distributeur européen": fr/cas-d-ecole/Fabricant-suisse-distributeur-europeen.md
   - Ressources:
       - "DPAPI en détail": fr/ressources/DPAPI-Article-de-fond.md
 
@@ -108,6 +110,8 @@ plugins:
             Accueil: Home
             Épisodes: Episodes
             Ressources: Resources
+            "Cas d'école": Case studies
+            "Fabricant suisse, distributeur européen": "Swiss manufacturer, European distributor"
             "Ne stockez plus un secret en clair": "Never store a secret in plaintext"
             "Faites confiance, mais vérifiez": "Trust, but verify"
             "Mille fragments, une signature": "A thousand fragments, one signature"

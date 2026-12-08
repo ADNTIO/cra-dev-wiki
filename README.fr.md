@@ -43,6 +43,7 @@ docs/
   fr/                    Contenu français (langue par défaut)
     index.md
     CRA-Dev-0X-*.md
+    cas-d-ecole/         cas d'école, pour les dirigeants
     ressources/          articles de fond
   en/                    Contenu anglais (mêmes chemins que fr/)
 examples/

@@ -35,6 +35,9 @@ Les références renvoient à l'Annexe I du [Règlement (UE) 2024/2847][cra]. Sa
 liste les exigences de cybersécurité des produits (points a à m) ; sa partie II
 couvre la gestion des vulnérabilités.
 
+Cas d'école, pour les dirigeants : [fabricant suisse, distributeur européen, qui fait
+quoi sous le CRA](cas-d-ecole/Fabricant-suisse-distributeur-europeen.md).
+
 Article de fond, version longue et sourcée pour approfondir :
 [la DPAPI en détail](ressources/DPAPI-Article-de-fond.md).
 
