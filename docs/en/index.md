@@ -36,6 +36,9 @@ The references point to Annex I of [Regulation (EU) 2024/2847][cra]. Its Part I 
 the product cybersecurity requirements (points a to m); its Part II covers
 vulnerability handling.
 
+Case study, for executives: [Swiss manufacturer, European distributor, who does what
+under the CRA](cas-d-ecole/Fabricant-suisse-distributeur-europeen.md).
+
 In-depth article, a long and sourced version for going deeper:
 [DPAPI in detail](ressources/DPAPI-Article-de-fond.md).
 
