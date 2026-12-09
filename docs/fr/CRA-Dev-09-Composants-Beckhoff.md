@@ -5,7 +5,7 @@ description: >-
   les avis TwinCAT via CERT@VDE et CSAF, avec un script Python.
 ---
 
-# La faille est chez Beckhoff, la machine est à vous : suivre les avis de vos fournisseurs
+# Le composant vient de Beckhoff, la machine est à vous : suivre les avis de vos fournisseurs
 
 > **CRA & Dev #9** · [Série « CRA & Dev »](index.md) · Lecture : environ 7 min · Automatisme, Python ·
 > Exemple : [`examples/09-composants-beckhoff`](https://github.com/ADNTIO/cra-dev-wiki/tree/main/examples/09-composants-beckhoff)
