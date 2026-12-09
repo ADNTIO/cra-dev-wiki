@@ -1,73 +1,107 @@
 ---
 title: "CRA and Beckhoff: tracking TwinCAT advisories"
 description: >-
-  Beckhoff machine builders: what the CRA requires (Art. 13 and 14) and how to
-  track TwinCAT advisories via CERT@VDE and CSAF, with a Python script.
+  Beckhoff machine builders: what the CRA requires from you and how to track
+  TwinCAT advisories via CERT@VDE and CSAF, with a Python script.
 ---
 
 # The flaw is in Beckhoff's code, the machine is yours: track your suppliers' advisories
 
-> **CRA & Dev #9** · ["CRA & Dev" series](index.md) · Reading time: about 6 min · Automation, Python ·
+> **CRA & Dev #9** · ["CRA & Dev" series](index.md) · Reading time: about 7 min · Automation, Python ·
 > Example: [`examples/09-composants-beckhoff`](https://github.com/ADNTIO/cra-dev-wiki/tree/main/examples/09-composants-beckhoff)
 
-A special-purpose machine is often little in-house code and many bought-in parts: a
-Beckhoff industrial PC, TwinCAT, an HMI server, sometimes Windows. The day Beckhoff
-publishes a vulnerability in TwinCAT, one question comes up:
+You build special-purpose machines. In the control cabinet: a Beckhoff industrial
+PC, TwinCAT, an HMI server, a remote maintenance router. Your know-how is the
+process, the mechanics and the PLC program. The rest, you buy.
 
-> who has to act, Beckhoff or us?
+One day, Beckhoff publishes a security advisory on TwinCAT. In engineering and in
+after-sales service, the same question comes up:
 
-## What the CRA requires
+> is it up to Beckhoff, or up to us?
 
-The [Cyber Resilience Act][cra] is unambiguous: whoever sells the machine under their
-own name is its manufacturer (Article 3, point 13), and is responsible for the whole
-machine.
+## What the CRA changes for you
 
-- **Article 13(5)**: when integrating third-party components, the manufacturer
-  exercises due diligence so that they do not compromise the cybersecurity of the
-  product. Recital 34 adds that vulnerability handling obligations apply to the
-  product in its entirety, including all integrated components.
-- **Article 13(6)**: if the manufacturer identifies a vulnerability in a component,
-  it reports it to whoever maintains that component, and addresses and remediates it
-  in its own product.
-- **Article 13(7)**: it documents the vulnerabilities it becomes aware of, including
-  information provided by third parties, and updates its risk assessment.
-- **Article 14**: if a vulnerability is actively exploited, the manufacturer notifies
-  it to the CSIRT designated as coordinator and to ENISA, through the single
-  reporting platform, with an early warning within 24 hours.
+### Your machine is covered
 
-Beckhoff remains the manufacturer of its own products: it fixes TwinCAT and publishes
-the advisory. But its fix does not reach machines already delivered by itself. That
-is your job.
+The [Cyber Resilience Act][cra] (CRA) is the European regulation on product
+cybersecurity. If your machine contains a PC or a PLC connected to a network, the
+plant network, a SCADA system or a remote maintenance router, it is covered.
 
-For machines placed on the market before 11 December 2027, only the Article 14
-reporting obligation already applies, since 11 September 2026 (Article 69(3)). The
-Article 13 obligations apply to machines placed on the market after that date, or
-substantially modified (Article 69(2)). Monitoring, however, is the same for the
-whole fleet.
+Two frequent questions:
+
+- **"It's a one-off machine."** The CRA also applies to one-off machines, not only
+  to series production.
+- **"We already have the CE marking for machinery."** The two regulations add up.
+  They do overlap, though: the work done for the CRA helps cover the cybersecurity
+  requirements of the Machinery Regulation.
+
+### You are the manufacturer
+
+You sell the machine under your own name: for the CRA, you are its manufacturer,
+bought-in components included. In practice:
+
+- **Check what you integrate**: a bought-in component must not weaken the
+  machine's security.
+- **Track vulnerabilities across the whole machine**, TwinCAT included, and keep a
+  written record of what you decide.
+- **Tell the supplier** if you find a flaw in their component yourself, and fix it
+  in your machine.
+- **Keep this up for the machine's expected lifetime**, five years at least.
+- **Alert the authorities if a flaw is being exploited** by attackers: a first
+  alert within 24 hours, then a follow-up. And inform the affected customers.
+
+A machine often runs for fifteen or twenty years. The end-of-support date of your
+TwinCAT version therefore concerns you directly.
+
+### What about machines already delivered?
+
+For machines delivered before 11 December 2027, only one obligation already
+applies: alerting the authorities if a flaw is being exploited. The rest applies to
+machines delivered after that date, or substantially modified. Monitoring, however,
+works the same way for the whole fleet.
+
+### Who does what
+
+Beckhoff fixes TwinCAT and publishes the advisory. But its fix does not reach the
+machines you delivered by itself.
+
+**Case 1: Beckhoff publishes an advisory.**
 
 ```mermaid
 flowchart LR
-  B["Beckhoff<br/><i>fixes, publishes the advisory</i>"] --> C["CERT@VDE<br/>RSS · CSAF"]
-  C --> F["You, machine manufacturer<br/><i>triage, fix, inform</i>"]
-  F --> U["Your customers<br/><i>machines in operation</i>"]
-  F -. "flaw found on your side<br/>(Art. 13(6))" .-> B
+  B1["Beckhoff<br/><i>fixes, publishes</i>"] --> C1["CERT@VDE<br/><i>distributes the advisory</i>"]
+  C1 --> F1["You<br/><i>check each machine,<br/>decide, record</i>"]
+  F1 --> U1["Customers<br/><i>update<br/>or workaround</i>"]
+```
+
+**Case 2: you find the flaw in a Beckhoff component.**
+
+```mermaid
+flowchart TB
+  F2["You"] -->|"tell"| B2["Beckhoff"]
+  F2 -->|"if exploited:<br/>alert within 24 h"| S2["Authorities<br/><i>national CSIRT, ENISA</i>"]
+  F2 -->|"if exploited:<br/>inform"| U2["Affected customers"]
 ```
 
 ## The classic trap
 
 - "Beckhoff takes care of it." Beckhoff fixes its product, not your installed base.
+- "The machine has been accepted, it's the customer's problem now." The customer
+  operates it, but you remain the manufacturer for the whole support period.
 - Nobody knows which TwinCAT version runs on the machine delivered three years ago:
-  every machine is unique, and the inventory stayed in the commissioning engineer's
-  head.
-- You wait for a customer to ask.
+  that information stayed in the commissioning engineer's head.
 
 ## The technique: inventory, subscription, triage
 
-### 1. Keep an inventory of every machine delivered
+### 1. Complete the machine file
 
-This is the foundation, and the spirit of the software bill of materials (SBOM) in
-Annex I, Part II, point 1: for each machine, its components and their versions. One
-line per machine is enough to start:
+Each machine file already holds the electrical drawings and the parts list. Add the
+software versions: TwinCAT build, operating system (Windows or TwinCAT/BSD),
+installed TwinCAT functions (TF order numbers), firmware of network devices. This
+is what the CRA calls a software bill of materials, or SBOM. Record these versions
+at commissioning, and update them at every service visit.
+
+One line per machine is enough to start:
 
 ```json
 {
@@ -83,41 +117,29 @@ Server".
 
 Beckhoff does not publish an SBOM for TwinCAT or its industrial PCs: neither its
 [regulations page][bk-reg] nor its [security advisories page][bk-adv] mentions one.
-Ask for it, together with how long your versions will receive security fixes.
+Ask for it, together with how long your versions will receive security fixes: that
+is what lets you set your own support period.
 
 For the software you develop yourself, [episode 5](CRA-Dev-05-SBOM-DTRACK.md) shows
-how to monitor its SBOM with Dependency-Track. Here, the subject is bought-in
-components, with no SBOM from the supplier.
+how to monitor its SBOM with Dependency-Track.
 
-### 2. Subscribe to advisories, in the right place
+### 2. Subscribe to advisories
 
 Beckhoff publishes its security advisories with [CERT@VDE][certvde], the platform
-where several automation vendors publish theirs. Two ways to follow them:
+where several automation vendors publish theirs.
 
-- **an RSS feed**, to be notified: the [CERT@VDE Beckhoff feed][rss-bk]. The
-  [list of feeds][rss-all] also covers the other vendors in your control cabinet;
-- **a CSAF feed**, to automate: advisories in a standard JSON format, readable by a
-  script. Its entry point is Beckhoff's [`provider-metadata.json`][csaf-meta] file,
-  which also gives the contact of its security team,
-  `product-securityincident@beckhoff.com`.
+- **To start, the RSS feed**: the [CERT@VDE Beckhoff feed][rss-bk], in an RSS reader
+  or as an e-mail alert. The [list of feeds][rss-all] also covers the other vendors
+  in your control cabinet.
+- **To automate, the CSAF feed**: the same advisories in a standard format,
+  readable by a script. The entry point is Beckhoff's
+  [`provider-metadata.json`][csaf-meta] file, which also gives the contact of its
+  security team: `product-securityincident@beckhoff.com`.
 
-### 3. Match advisories against the inventory
+### 3. Match advisories against your machines
 
-The [example][ex] script reads Beckhoff's CSAF feed, opens each advisory and looks
-for the affected products (`known_affected`, `first_affected`, `last_affected`) in
-the inventory. Plain Python, no dependencies:
-
-```python
-def product_names(branches, prefix=""):
-    """Map each CSAF product_id to its full name."""
-    names = {}
-    for b in branches:
-        name = f"{prefix} {b['name']}".strip()
-        if "product" in b:
-            names[b["product"]["product_id"]] = name
-        names.update(product_names(b.get("branches", []), name))
-    return names
-```
+The [example][ex] script reads Beckhoff's advisories and looks for the affected
+products in your inventory. Plain Python, no dependencies:
 
 ```bash
 python3 check_advisories.py inventory.json 2025-06-01
@@ -137,55 +159,76 @@ VDE-2025-092  2026-01-27  Beckhoff: Privilege escalation and information leak vi
   Machines à trier : M-2026-011
 ```
 
-Matching is on the product name, not the version: the script says "to triage", not
-"vulnerable". Advisories give the affected version ranges
-(`vers:semver/>=1.0.0|<3.1.0.2365`), to compare by hand or to automate later.
+The script compares product names, not versions: it says "to triage", not
+"vulnerable". Each advisory gives the affected versions, to compare with your
+machine file.
 
 ### 4. Triage each advisory, and keep a record
 
 For each machine the script reports:
 
-1. **Is the installed version in the affected range?**
-2. **Is the flaw reachable on this machine?** Exposed port, enabled feature, local
-   access only: the TcRouter advisory, for example, assumes an attacker already
-   logged on locally to the PC, and the HMI Server advisory an attacker with high
-   privileges.
-3. **How do you deliver the fix?** Remote update, scheduled site visit, or a
-   workaround in the meantime.
-4. **Do you need to inform the customer?** And, if the flaw is actively exploited,
-   report it within 24 hours (Article 14).
+1. **Is the installed version affected?** The machine file answers.
+2. **Is the flaw reachable on this machine?** Isolated machine or connected to the
+   plant network, function installed or not, on-site access only: the TcRouter
+   advisory, for example, assumes an attacker already logged on to the PC, and the
+   HMI Server advisory an attacker with high privileges.
+3. **How do you deliver the fix?** On a machine in production, updating TwinCAT
+   usually requires a planned stop and a test of the machine's functions,
+   sometimes a new acceptance with the customer. Plan it with them, and offer an
+   interim measure: isolate the machine from the network, disable the affected
+   service.
+4. **Do you need to inform the customer?** And, if the flaw is being exploited,
+   alert the authorities within 24 hours.
 
-Write down the decision and its date: that is the documentation Article 13(7) asks
-for. The VEX format from [episode 1](CRA-Dev-01-SBOM-VEX.md) is made for exactly
-this.
+Write down the decision and its date in the machine file: that is the written
+record the CRA asks for. The VEX format from [episode 1](CRA-Dev-01-SBOM-VEX.md) is
+made for exactly this.
 
 ## Threat model: what monitoring does not cover
 
 - **Other suppliers**: Windows on the industrial PC, the remote maintenance router,
-  the drives, your own PLC code. Each has its own advisory channel, to add to the
-  inventory.
-- **Versions**: the script stops at the product name; comparing ranges is still to
-  do.
+  the drives, your own PLC program. Each publishes its advisories elsewhere, to add
+  to the inventory.
+- **Versions**: the script stops at the product name; comparing versions is still
+  to do.
 - **Delay**: a published advisory is not a flaw fixed in the field. Without a way to
-  update delivered machines, monitoring only tells you that you are exposed.
+  reach delivered machines, remotely or on site, monitoring tells you that you are
+  exposed, but not how to fix it.
 - **Unpublished flaws**: the feed only shows what Beckhoff has already announced.
 
 ## Three things to know
 
-1. **You are the manufacturer of the machine**, even if almost everything comes from
-   Beckhoff. The CRA does not shift your responsibility to your suppliers.
-2. **Monitoring starts with the inventory.** An advisory is useless if you do not
+1. **You are the manufacturer of the machine**, even a one-off, even if almost
+   everything comes from Beckhoff. The CRA does not shift your responsibility to
+   your suppliers.
+2. **Monitoring starts with the machine file.** An advisory is useless if you do not
    know which machines carry the affected version.
-3. **The CRA only covers machines made available on the EU market** (Article 2). A
-   machine sold only in Switzerland is out of scope, but the good practice is the
-   same.
+3. **The CRA only covers machines sold in the EU.** A machine sold only in
+   Switzerland is out of scope, but the good practice is the same.
 
 ## Key takeaway
 
-Beckhoff publishes its vulnerabilities cleanly, in a machine-readable format. Three
-things are left to you: know what runs in each delivered machine, read advisories
-as they come, and decide for each one, in writing, what you do at your customers'
-sites.
+Beckhoff publishes its security advisories in a standard, machine-readable format.
+Three things are left to you: record in each machine file what runs in the cabinet, read
+advisories as they come, and decide for each one, in writing, what you do at your
+customers' sites.
+
+## The texts, for further reading
+
+| What the article says | Where it is in the CRA |
+| --- | --- |
+| Your machine is covered | Article 2(1) |
+| Even a one-off machine | Recital 38 |
+| Link with the Machinery Regulation (EU) 2023/1230 | Recital 53 (sections 1.1.9 and 1.2.1 of its Annex III) |
+| You are the manufacturer | Article 3, point 13 |
+| Check bought-in components | Article 13(5) and recital 34 |
+| Tell the supplier | Article 13(6) |
+| Keep a written record | Article 13(7) |
+| Support period, five years at least | Article 13(8) |
+| Alert the authorities, inform customers | Article 14(1), (2) and (8) |
+| Machines already delivered | Article 69(2) and (3) |
+| Only machines sold in the EU | Article 2 |
+| SBOM | Annex I, Part II, point 1 |
 
 [cra]: https://eur-lex.europa.eu/eli/reg/2024/2847/oj?locale=en
 [bk-reg]: https://www.beckhoff.com/en-en/cybersecurity/regulations-and-standards/
