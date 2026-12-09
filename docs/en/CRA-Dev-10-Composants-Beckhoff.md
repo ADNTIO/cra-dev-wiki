@@ -5,7 +5,7 @@ description: >-
   TwinCAT advisories via CERT@VDE and CSAF, with a Python script.
 ---
 
-# The component comes from Beckhoff, the machine is yours: track your suppliers' advisories
+# Beckhoff fixes TwinCAT, not your machines: track your suppliers' advisories
 
 > **CRA & Dev #10** · ["CRA & Dev" series](index.md) · Reading time: about 7 min · Automation, Python ·
 > Example: [`examples/10-composants-beckhoff`](https://github.com/ADNTIO/cra-dev-wiki/tree/main/examples/10-composants-beckhoff)

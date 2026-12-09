@@ -33,7 +33,7 @@ and a language switcher.
 | 07 | [Assessing the cybersecurity risks of a product](https://adntio.github.io/cra-dev-wiki/en/CRA-Dev-07-Evaluation-Risques/) | Cybersecurity risk assessment | Part I, 1; Article 13 | All platforms |
 | 08 | [Modbus never asks "who is there?": mutual TLS and roles](https://adntio.github.io/cra-dev-wiki/en/CRA-Dev-08-Modbus-TLS/) | Protection from unauthorised access | Part I, 2 (d) | Industrial, Modbus |
 | 09 | [Who did what, and when? Logging security activity](https://adntio.github.io/cra-dev-wiki/en/CRA-Dev-09-Security-Logs/) | Logging of internal activity | Part I, 2 (l) | Cross-platform |
-| 10 | [The component comes from Beckhoff, the machine is yours: track your suppliers' advisories](https://adntio.github.io/cra-dev-wiki/en/CRA-Dev-10-Composants-Beckhoff/) | Vulnerability handling, third-party components | Part II, 1 | Automation, Python |
+| 10 | [Beckhoff fixes TwinCAT, not your machines: track your suppliers' advisories](https://adntio.github.io/cra-dev-wiki/en/CRA-Dev-10-Composants-Beckhoff/) | Vulnerability handling, third-party components | Part II, 1 | Automation, Python |
 
 
 ## Repository layout
