@@ -29,6 +29,7 @@ and a language switcher.
 | 03 | [Never store a secret in plaintext again: Windows DPAPI](https://adntio.github.io/cra-dev-wiki/en/CRA-Dev-03-DPAPI/) | Confidentiality, encryption at rest | Part I, 2 (e) | Windows |
 | 04 | [Trust, but verify: sign your data](https://adntio.github.io/cra-dev-wiki/en/CRA-Dev-04-Integrite/) | Data integrity | Part I, 2 (f) | Cross-platform |
 | 05 | [Generating an SBOM is not enough: monitor it with Dependency-Track](CRA-Dev-05-SBOM-DTRACK.md) | Vulnerability handling, continuous monitoring | Part II, point 1 | CI, cross-platform |
+| 09 | [The flaw is in Beckhoff's code, the machine is yours: track your suppliers' advisories](https://adntio.github.io/cra-dev-wiki/en/CRA-Dev-09-Composants-Beckhoff/) | Vulnerability handling, third-party components | Part II, 1 | Automation, Python |
 
 
 ## Repository layout

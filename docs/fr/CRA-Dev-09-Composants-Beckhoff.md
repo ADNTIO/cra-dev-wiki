@@ -1,8 +1,8 @@
 ---
+title: "CRA et Beckhoff : suivre les failles TwinCAT"
 description: >-
-  Constructeur de machines sur base Beckhoff (TwinCAT, PC industriels) : qui répond
-  d'une faille selon le CRA (articles 3, 13 et 14), et comment suivre les avis de
-  sécurité Beckhoff via CERT@VDE et CSAF, avec un script Python vérifié.
+  Constructeur de machines Beckhoff : ce que le CRA impose (art. 13 et 14) et
+  comment suivre les avis TwinCAT via CERT@VDE et CSAF, avec un script Python.
 ---
 
 # La faille est chez Beckhoff, la machine est à vous : suivre les avis de vos fournisseurs
@@ -39,6 +39,12 @@ Beckhoff reste fabricant de ses propres produits : il corrige TwinCAT et publie
 l'avis. Mais son correctif n'arrive pas tout seul dans les machines déjà livrées.
 C'est votre travail.
 
+Pour les machines mises sur le marché avant le 11 décembre 2027, seule l'obligation
+de notification de l'article 14 s'applique déjà, depuis le 11 septembre 2026
+(article 69, paragraphe 3). Les obligations de l'article 13 valent pour les machines
+mises sur le marché ensuite, ou modifiées substantiellement (article 69,
+paragraphe 2). La veille, elle, est la même pour tout le parc.
+
 ```mermaid
 flowchart LR
   B["Beckhoff<br/><i>corrige, publie l'avis</i>"] --> C["CERT@VDE<br/>RSS · CSAF"]
@@ -53,7 +59,7 @@ flowchart LR
 - Personne ne sait quelle version de TwinCAT tourne sur la machine livrée il y a
   trois ans : chaque machine est unique, et l'inventaire est resté dans la tête du
   metteur en service.
-- On attend qu'un client pose la question, ou qu'un incident la pose pour lui.
+- On attend qu'un client pose la question.
 
 ## La technique : inventaire, abonnement, tri
 
@@ -80,6 +86,10 @@ sur la [réglementation][bk-reg], ni sa page d'[avis de sécurité][bk-adv] n'en
 mentionnent. Demandez-le, avec la durée pendant laquelle vos versions recevront
 des correctifs.
 
+Pour le logiciel que vous développez vous-même, l'[épisode 5](CRA-Dev-05-SBOM-DTRACK.md)
+montre comment surveiller son SBOM avec Dependency-Track. Ici, il s'agit des
+composants achetés, sans SBOM du fournisseur.
+
 ### 2. S'abonner aux avis, au bon endroit
 
 Beckhoff publie ses avis de sécurité avec [CERT@VDE][certvde], la plateforme où
@@ -95,8 +105,8 @@ plusieurs fabricants d'automatisme publient les leurs. Deux façons de les suivr
 ### 3. Croiser les avis avec l'inventaire
 
 Le script de l'[exemple][ex] lit le flux CSAF de Beckhoff, ouvre chaque avis et
-cherche les produits touchés (`known_affected`) dans l'inventaire. Python seul,
-sans dépendance :
+cherche les produits touchés (`known_affected`, `first_affected`, `last_affected`)
+dans l'inventaire. Python seul, sans dépendance :
 
 ```python
 def product_names(branches, prefix=""):
@@ -137,8 +147,9 @@ Pour chaque machine sortie par le script :
 
 1. **La version installée est-elle dans la plage touchée ?**
 2. **La faille est-elle atteignable sur cette machine ?** Port exposé, fonction
-   activée, accès local seulement : l'avis HMI Server, par exemple, suppose un
-   administrateur malveillant.
+   activée, accès local seulement : l'avis TcRouter, par exemple, suppose un
+   attaquant déjà connecté localement au PC, et l'avis HMI Server un attaquant
+   disposant de droits élevés.
 3. **Comment livrer le correctif ?** Mise à jour à distance, intervention planifiée,
    ou mesure de contournement en attendant.
 4. **Faut-il prévenir le client ?** Et, si la faille est activement exploitée,
@@ -177,10 +188,6 @@ Beckhoff publie ses failles, proprement, dans un format lisible par machine. Il 
 reste trois gestes : savoir ce qui tourne dans chaque machine livrée, lire les avis
 au fil de l'eau, et décider pour chacun, par écrit, ce que vous faites chez vos
 clients.
-
----
-
-*Épisode précédent : [Qui peut entrer dans vos machines ?](CRA-Dev-08-Acces-distant.md).*
 
 [cra]: https://eur-lex.europa.eu/eli/reg/2024/2847/oj?locale=fr
 [bk-reg]: https://www.beckhoff.com/en-en/cybersecurity/regulations-and-standards/

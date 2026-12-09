@@ -24,6 +24,7 @@ it does not.
 | 03 | [Never store a secret in plaintext again: Windows DPAPI](CRA-Dev-03-DPAPI.md) | Confidentiality, encryption at rest | Part I, point 2, (e) | Windows |
 | 04 | [Trust, but verify: sign your data](CRA-Dev-04-Integrite.md) | Data integrity | Part I, point 2, (f) | Cross-platform |
 | 05 | [Generating an SBOM is not enough: monitor it with Dependency-Track](CRA-Dev-05-SBOM-DTRACK.md) | Vulnerability handling, continuous monitoring | Part II, point 1 | CI, cross-platform |
+| 09 | [The flaw is in Beckhoff's code, the machine is yours: track your suppliers' advisories](CRA-Dev-09-Composants-Beckhoff.md) | Vulnerability handling, third-party components | Part II, point 1 | Automation, Python |
 
 
 The list will grow with each episode.

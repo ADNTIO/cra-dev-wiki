@@ -6,6 +6,7 @@ import json
 import sys
 import urllib.request
 
+AFFECTED = ("known_affected", "first_affected", "last_affected")
 FEED = "https://beckhoff.csaf-tp.certvde.com/.well-known/csaf/white/csaf-feed-tlp-white.json"
 
 
@@ -26,7 +27,8 @@ def product_names(branches, prefix=""):
 
 
 def main():
-    inventory = json.load(open(sys.argv[1]))
+    with open(sys.argv[1]) as f:
+        inventory = json.load(f)
     since = sys.argv[2] if len(sys.argv) > 2 else ""
     for entry in get_json(FEED)["feed"]["entry"]:
         if entry["updated"][:10] < since:
@@ -35,7 +37,8 @@ def main():
         names = product_names(adv["product_tree"].get("branches", []))
         affected = {names.get(pid, pid)
                     for v in adv["vulnerabilities"]
-                    for pid in v.get("product_status", {}).get("known_affected", [])}
+                    for status in AFFECTED
+                    for pid in v.get("product_status", {}).get(status, [])}
         cves = sorted({v["cve"] for v in adv["vulnerabilities"] if "cve" in v})
         # ponytail: substring match on product names, no version-range check; triage decides
         hits = sorted(m for m, parts in inventory.items()
