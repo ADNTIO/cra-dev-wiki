@@ -68,28 +68,11 @@ works the same way for the whole fleet.
 Beckhoff fixes TwinCAT and publishes the advisory. But its fix does not reach the
 machines you delivered by itself.
 
-**Case 1: Beckhoff publishes an advisory.**
-
-```mermaid
-flowchart LR
-  B1["Beckhoff<br/><i>fixes, publishes</i>"] --> C1["CERT@VDE<br/><i>distributes the advisory</i>"]
-  C1 --> F1["You<br/><i>check each machine,<br/>decide, record</i>"]
-  F1 --> U1["Customers<br/><i>update<br/>or workaround</i>"]
-  F1 -->|"if exploited:<br/>alert within 24 h"| S1["Authorities<br/><i>CSIRT, ENISA</i>"]
-```
+![Case 1, Beckhoff publishes an advisory: Beckhoff fixes and publishes, CERT@VDE distributes, you check each machine and decide, your customers update; if the flaw is exploited, you alert the authorities within 24 hours. Case 2, you find the flaw: you tell Beckhoff in every case and, if the flaw is exploited, you alert the authorities within 24 hours and inform the affected customers.](images/beckhoff-qui-fait-quoi.svg)
 
 If the advisory concerns an actively exploited flaw, and it is exploitable on your
 machines, you notify it too: Beckhoff notifies for its component, you for your
 machine.
-
-**Case 2: you find the flaw in a Beckhoff component.**
-
-```mermaid
-flowchart TB
-  F2["You"] -->|"tell"| B2["Beckhoff"]
-  F2 -->|"if exploited:<br/>alert within 24 h"| S2["Authorities<br/><i>national CSIRT, ENISA</i>"]
-  F2 -->|"if exploited:<br/>inform"| U2["Affected customers"]
-```
 
 ## The classic trap
 

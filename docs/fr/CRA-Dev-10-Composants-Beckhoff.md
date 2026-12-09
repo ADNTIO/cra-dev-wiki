@@ -70,28 +70,11 @@ se fait de la même façon pour tout le parc.
 Beckhoff corrige TwinCAT et publie l'avis. Mais son correctif n'arrive pas tout seul
 dans les machines que vous avez livrées.
 
-**Cas 1 : Beckhoff publie un avis.**
-
-```mermaid
-flowchart LR
-  B1["Beckhoff<br/><i>corrige, publie</i>"] --> C1["CERT@VDE<br/><i>diffuse l'avis</i>"]
-  C1 --> F1["Vous<br/><i>vérifiez chaque machine,<br/>décidez, notez</i>"]
-  F1 --> U1["Clients<br/><i>mise à jour<br/>ou contournement</i>"]
-  F1 -->|"si exploitée :<br/>alerte sous 24 h"| S1["Autorités<br/><i>CSIRT, ENISA</i>"]
-```
+![Cas 1, Beckhoff publie un avis : Beckhoff corrige et publie, CERT@VDE diffuse, vous vérifiez chaque machine et décidez, vos clients mettent à jour ; si la faille est exploitée, vous alertez les autorités sous 24 heures. Cas 2, vous trouvez la faille : vous prévenez Beckhoff dans tous les cas et, si la faille est exploitée, vous alertez les autorités sous 24 heures et informez les clients touchés.](images/beckhoff-qui-fait-quoi.svg)
 
 Si l'avis porte sur une faille activement exploitée, et qu'elle est exploitable sur
 vos machines, vous la notifiez vous aussi : Beckhoff notifie pour son composant,
 vous pour votre machine.
-
-**Cas 2 : vous trouvez la faille dans un composant Beckhoff.**
-
-```mermaid
-flowchart TB
-  F2["Vous"] -->|"prévenir"| B2["Beckhoff"]
-  F2 -->|"si exploitée :<br/>alerte sous 24 h"| S2["Autorités<br/><i>CSIRT national, ENISA</i>"]
-  F2 -->|"si exploitée :<br/>informer"| U2["Clients touchés"]
-```
 
 ## Le piège classique
 
