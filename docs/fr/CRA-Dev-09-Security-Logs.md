@@ -115,6 +115,9 @@ le CRA pour ce point, et il tient dans quelques dizaines de lignes.
 *Épisode précédent : [Modbus ne demande jamais « qui est là ? », TLS mutuel et
 rôles](CRA-Dev-08-Modbus-TLS.md).*
 
+*Épisode suivant : [Beckhoff corrige TwinCAT, pas vos machines, suivez les
+avis de vos fournisseurs](CRA-Dev-10-Composants-Beckhoff.md).*
+
 *Code d'accompagnement, dans [`examples/09-security-logging`][example] : le journal,
 la règle de surveillance, la démonstration et ses tests. Le README de l'exemple est
 en anglais.*

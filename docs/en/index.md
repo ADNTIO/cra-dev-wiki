@@ -28,6 +28,7 @@ it does not.
 | 07 | [Assessing the cybersecurity risks of a product](CRA-Dev-07-Evaluation-Risques.md) | Cybersecurity risk assessment | Part I, point 1; Article 13 | All platforms |
 | 08 | [Modbus never asks "who is there?": mutual TLS and roles](CRA-Dev-08-Modbus-TLS.md) | Protection from unauthorised access | Part I, point 2, (d) | Industrial, Modbus |
 | 09 | [Who did what, and when? Logging security activity](CRA-Dev-09-Security-Logs.md) | Logging and monitoring of internal activity | Part I, point 2, (l) | Cross-platform |
+| 10 | [Beckhoff fixes TwinCAT, not your machines: track your suppliers' advisories](CRA-Dev-10-Composants-Beckhoff.md) | Vulnerability handling, third-party components | Part II, point 1 | Automation, Python |
 
 
 The list will grow with each episode.

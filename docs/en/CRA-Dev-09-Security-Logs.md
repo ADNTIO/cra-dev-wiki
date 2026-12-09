@@ -113,6 +113,9 @@ few dozen lines.
 *Previous episode: [Modbus never asks "who is there?", mutual TLS and
 roles](CRA-Dev-08-Modbus-TLS.md).*
 
+*Next episode: [Beckhoff fixes TwinCAT, not your machines, track your
+suppliers' advisories](CRA-Dev-10-Composants-Beckhoff.md).*
+
 *Companion code, in [`examples/09-security-logging`][example]: the log, the
 monitoring rule, the demo and its tests.*
 

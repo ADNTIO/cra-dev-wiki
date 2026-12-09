@@ -28,6 +28,7 @@ protège et ce qu'elle ne protège pas.
 | 07 | [Évaluer les risques de cybersécurité d'un produit](CRA-Dev-07-Evaluation-Risques.md) | Évaluation des risques de cybersécurité | Partie I, point 1 ; article 13 | Toutes plateformes |
 | 08 | [Modbus ne demande jamais « qui est là ? » : TLS mutuel et rôles](CRA-Dev-08-Modbus-TLS.md) | Protection contre l'accès non autorisé | Partie I, point 2, d) | Industriel, Modbus |
 | 09 | [Qui a fait quoi, et quand ? Journaliser l'activité de sécurité](CRA-Dev-09-Security-Logs.md) | Journalisation et surveillance de l'activité interne | Partie I, point 2, l) | Multiplateforme |
+| 10 | [Beckhoff corrige TwinCAT, pas vos machines : suivez les avis de vos fournisseurs](CRA-Dev-10-Composants-Beckhoff.md) | Gestion des vulnérabilités, composants de tiers | Partie II, point 1 | Automatisme, Python |
 
 La liste s'enrichira au fil des épisodes.
 

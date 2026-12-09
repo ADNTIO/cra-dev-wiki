@@ -24,6 +24,7 @@ nav:
       - "Évaluer les risques": fr/CRA-Dev-07-Evaluation-Risques.md
       - "Modbus ne demande pas qui parle": fr/CRA-Dev-08-Modbus-TLS.md
       - "Qui a fait quoi, et quand": fr/CRA-Dev-09-Security-Logs.md
+      - "Le correctif ne vient pas tout seul": fr/CRA-Dev-10-Composants-Beckhoff.md
   - Ressources:
       - "DPAPI en détail": fr/ressources/DPAPI-Article-de-fond.md
 
@@ -118,6 +119,7 @@ plugins:
             "Générer un SBOM ne suffit pas": "Generating an SBOM is not enough"
             "DPAPI en détail": "DPAPI in detail"
             "Évaluer les risques": "Assessing the risks"
+            "Le correctif ne vient pas tout seul": "The fix does not come by itself"
 
 extra:
   # Cookieless count of every visit, outside the consent banner

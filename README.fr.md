@@ -33,6 +33,7 @@ plein texte et sélecteur de langue.
 | 07 | [Évaluer les risques de cybersécurité d'un produit](https://adntio.github.io/cra-dev-wiki/CRA-Dev-07-Evaluation-Risques/) | Évaluation des risques de cybersécurité | Partie I, 1 ; article 13 | Toutes plateformes |
 | 08 | [Modbus ne demande jamais « qui est là ? » : TLS mutuel et rôles](https://adntio.github.io/cra-dev-wiki/CRA-Dev-08-Modbus-TLS/) | Protection contre l'accès non autorisé | Partie I, 2 d) | Industriel, Modbus |
 | 09 | [Qui a fait quoi, et quand ? Journaliser l'activité de sécurité](https://adntio.github.io/cra-dev-wiki/CRA-Dev-09-Security-Logs/) | Journalisation de l'activité interne | Partie I, 2 l) | Multiplateforme |
+| 10 | [Beckhoff corrige TwinCAT, pas vos machines : suivez les avis de vos fournisseurs](https://adntio.github.io/cra-dev-wiki/CRA-Dev-10-Composants-Beckhoff/) | Gestion des vulnérabilités, composants de tiers | Partie II, 1 | Automatisme, Python |
 
 ## Organisation du dépôt
 

@@ -140,6 +140,10 @@ a compensating control in place. The result therefore feeds a triage, whose
 conclusion is documented in VEX, as covered in
 [episode 1](CRA-Dev-01-SBOM-VEX.md).
 
+For bought-in components your SBOM does not describe, such as TwinCAT,
+[episode 10](CRA-Dev-10-Composants-Beckhoff.md) shows how to follow the supplier's
+advisories directly.
+
 ## Three things to know
 
 1. A SBOM is not a scanner. It describes the product's composition; another tool

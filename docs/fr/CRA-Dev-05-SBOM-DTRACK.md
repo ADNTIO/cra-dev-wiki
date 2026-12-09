@@ -142,6 +142,10 @@ prouve pas que la faille est atteignable dans votre produit : le code concerné 
 Le résultat alimente donc un triage, dont la conclusion se documente en VEX, comme vu
 dans l'[épisode 1](CRA-Dev-01-SBOM-VEX.md).
 
+Pour les composants achetés que le SBOM ne décrit pas, comme TwinCAT, l'[épisode
+10](CRA-Dev-10-Composants-Beckhoff.md) montre comment suivre directement les avis du
+fournisseur.
+
 ## Trois choses à savoir
 
 1. Un SBOM n'est pas un scanner. Il décrit la composition du produit ; un autre outil
