@@ -141,7 +141,7 @@ conclusion is documented in VEX, as covered in
 [episode 1](CRA-Dev-01-SBOM-VEX.md).
 
 For bought-in components your SBOM does not describe, such as TwinCAT,
-[episode 9](CRA-Dev-09-Composants-Beckhoff.md) shows how to follow the supplier's
+[episode 10](CRA-Dev-10-Composants-Beckhoff.md) shows how to follow the supplier's
 advisories directly.
 
 ## Three things to know
@@ -164,6 +164,9 @@ no triage deadline is still noise.
 ---
 
 *Previous episode: [Trust, but verify](CRA-Dev-04-Integrite.md).*
+
+*Next episode: [A thousand fragments, one signature, updating firmware over
+LoRaWAN](CRA-Dev-06-FUOTA-LoRaWAN.md).*
 
 [grype]: https://oss.anchore.com/docs/reference/grype/configuration/
 [dtrack]: https://dependencytrack.org/

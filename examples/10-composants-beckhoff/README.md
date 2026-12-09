@@ -1,4 +1,4 @@
-# 09 · Croiser les avis Beckhoff avec vos machines
+# 10 · Croiser les avis Beckhoff avec vos machines
 
 Lit le flux CSAF de Beckhoff publié via CERT@VDE et liste, pour chaque avis, les
 machines de l'inventaire qui contiennent un produit touché. Python 3, sans dépendance.
@@ -14,4 +14,4 @@ apparaissent dans les avis Beckhoff (par exemple `TF2000-HMI-Server`).
 Limite : le rapprochement se fait sur le nom du produit, pas sur la version. Le
 résultat est une liste à trier, pas une liste de machines vulnérables.
 
-Article : [CRA & Dev #9](../../docs/fr/CRA-Dev-09-Composants-Beckhoff.md).
+Article : [CRA & Dev #10](../../docs/fr/CRA-Dev-10-Composants-Beckhoff.md).

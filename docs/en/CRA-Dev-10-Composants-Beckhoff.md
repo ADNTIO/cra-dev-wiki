@@ -7,8 +7,8 @@ description: >-
 
 # The component comes from Beckhoff, the machine is yours: track your suppliers' advisories
 
-> **CRA & Dev #9** · ["CRA & Dev" series](index.md) · Reading time: about 7 min · Automation, Python ·
-> Example: [`examples/09-composants-beckhoff`](https://github.com/ADNTIO/cra-dev-wiki/tree/main/examples/09-composants-beckhoff)
+> **CRA & Dev #10** · ["CRA & Dev" series](index.md) · Reading time: about 7 min · Automation, Python ·
+> Example: [`examples/10-composants-beckhoff`](https://github.com/ADNTIO/cra-dev-wiki/tree/main/examples/10-composants-beckhoff)
 
 You build special-purpose machines. In the control cabinet: a Beckhoff industrial
 PC, TwinCAT, an HMI server, a remote maintenance router. Your know-how is the
@@ -230,6 +230,15 @@ customers' sites.
 | Only machines sold in the EU | Article 2 |
 | SBOM | Annex I, Part II, point 1 |
 
+---
+
+*Previous episode: [Who did what, and when? Logging security
+activity](CRA-Dev-09-Security-Logs.md).*
+
+*Companion code, in [`examples/10-composants-beckhoff`][ex]: the script that matches
+Beckhoff's CSAF advisories against an inventory of machines. The example's README is
+in French.*
+
 [cra]: https://eur-lex.europa.eu/eli/reg/2024/2847/oj?locale=en
 [bk-reg]: https://www.beckhoff.com/en-en/cybersecurity/regulations-and-standards/
 [bk-adv]: https://infosys.beckhoff.com/content/1033/ipc_security/216172783089841163.html
@@ -237,4 +246,4 @@ customers' sites.
 [rss-bk]: https://cert.vde.com/en/advisories/vendor/beckhoff/feeds/rss/
 [rss-all]: https://www.certvde.com/en/service/rss-feeds/
 [csaf-meta]: https://beckhoff.csaf-tp.certvde.com/.well-known/csaf/provider-metadata.json
-[ex]: https://github.com/ADNTIO/cra-dev-wiki/tree/main/examples/09-composants-beckhoff
+[ex]: https://github.com/ADNTIO/cra-dev-wiki/tree/main/examples/10-composants-beckhoff

@@ -143,7 +143,7 @@ Le résultat alimente donc un triage, dont la conclusion se documente en VEX, co
 dans l'[épisode 1](CRA-Dev-01-SBOM-VEX.md).
 
 Pour les composants achetés que le SBOM ne décrit pas, comme TwinCAT, l'[épisode
-9](CRA-Dev-09-Composants-Beckhoff.md) montre comment suivre directement les avis du
+10](CRA-Dev-10-Composants-Beckhoff.md) montre comment suivre directement les avis du
 fournisseur.
 
 ## Trois choses à savoir
@@ -166,6 +166,9 @@ secrets exposés. Et une alerte sans responsable ni délai de triage reste du br
 ---
 
 *Épisode précédent : [Faites confiance, mais vérifiez](CRA-Dev-04-Integrite.md).*
+
+*Épisode suivant : [Mille fragments, une seule signature, mettre à jour un firmware
+par LoRaWAN](CRA-Dev-06-FUOTA-LoRaWAN.md).*
 
 [grype]: https://oss.anchore.com/docs/reference/grype/configuration/
 [dtrack]: https://dependencytrack.org/
