@@ -40,6 +40,37 @@ Deux façons de contribuer, au choix.
 - Code d'exemple testable. Privilégiez des extraits qui compilent ou s'exécutent, et
   des API vérifiées.
 
+### Trame d'un épisode
+
+Tous les épisodes suivent la même trame, dans cet ordre et avec ces titres :
+
+1. **En-tête** : un `description:` d'une phrase en tête de fichier, le titre (une
+   image, deux-points, la technique), puis la ligne
+   `> **CRA & Dev #N** · Série · Lecture : environ X min · Plateforme · Exemple`.
+2. **`## Ce que demande le CRA`** : le libellé exact du point visé, cité entre
+   guillemets, avec sa référence dans le texte : « (Annexe I, partie I, point 2,
+   l) », « (article 13, paragraphe 5) ». Pas de tableau de références en fin de
+   page.
+3. **`## Le piège classique`** : l'erreur que l'on fait tous, en quelques lignes.
+4. **`## La technique : …`** : le geste à faire, avec du code ou une commande, en
+   étapes numérotées (`### 1. …`) s'il y en a plusieurs. Deux techniques au
+   maximum (`## La technique 1`, `## La technique 2`).
+5. **Une section libre, si elle est utile**, propre au sujet : un cas particulier,
+   ou ce que la technique ne couvre pas (le modèle de menace).
+6. **`## Trois choses à savoir`** : trois points numérotés, pas plus.
+7. **`## À retenir`** : un seul paragraphe.
+8. **Pied de page**, après un filet `---` : épisode précédent, épisode suivant, code
+   d'accompagnement dans `examples/NN-sujet/`, puis les définitions de liens.
+
+Visez le minimum que le texte demande, en cinq minutes de lecture environ : ce qui
+va au-delà se mentionne en une ligne. Les schémas sont des SVG dans `images/`, un
+par langue, dans le style des schémas existants. Un nouvel épisode s'ajoute aussi
+au menu (`mkdocs.yml`, avec sa traduction), aux deux pages d'accueil, aux deux
+README et au lien « Épisode suivant » de l'épisode précédent.
+
+Les pages qui ne sont pas des épisodes (articles de fond, cas d'école) ne sont pas
+tenues à cette trame.
+
 ### Style
 
 - Un sujet égale une contribution. Évitez les PR fourre-tout.
@@ -84,6 +115,36 @@ Two ways to contribute.
 - Stay in the spirit of the series: short, developer-focused, no crypto prerequisite,
   with the threat model at the end.
 - Runnable example code. Prefer snippets that compile or run, and verified APIs.
+
+### Outline of an episode
+
+Every episode follows the same outline, in this order and with these headings:
+
+1. **Header**: a one-sentence `description:` at the top of the file, the title (an
+   image, a colon, the technique), then the line
+   `> **CRA & Dev #N** · Series · Reading time: about X min · Platform · Example`.
+2. **`## What the CRA requires`**: the exact wording of the point addressed, in
+   quotation marks, with its reference in the text: "(Annex I, Part I, point 2
+   (l))", "(Article 13(5))". No table of references at the end of the page.
+3. **`## The classic trap`**: the mistake we all make, in a few lines.
+4. **`## The technique: …`**: what to do, with code or a command, in numbered steps
+   (`### 1. …`) if there are several. Two techniques at most (`## Technique 1`,
+   `## Technique 2`).
+5. **One free section, if it is useful**, specific to the topic: a special case, or
+   what the technique does not cover (the threat model).
+6. **`## Three things to know`**: three numbered points, no more.
+7. **`## Takeaway`**: a single paragraph.
+8. **Footer**, after a `---` rule: previous episode, next episode, companion code in
+   `examples/NN-topic/`, then the link definitions.
+
+Aim for the minimum the text requires, in about five minutes of reading: anything
+beyond that gets one line. Diagrams are SVG files in `images/`, one per language, in
+the style of the existing ones. A new episode is also added to the menu
+(`mkdocs.yml`, with its translation), to both home pages, to both READMEs and to the
+"Next episode" link of the previous episode.
+
+Pages that are not episodes (in-depth articles, case studies) are not bound by this
+outline.
 
 ### Style
 
