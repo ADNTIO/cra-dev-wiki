@@ -31,7 +31,10 @@ concernée.
 Deux questions fréquentes :
 
 - **« C'est une machine unique. »** Le CRA s'applique aussi aux pièces uniques, pas
-  seulement aux séries.
+  seulement aux séries. Une machine conçue pour un client professionnel précis peut
+  toutefois être un produit « sur mesure » : par accord explicite avec ce client,
+  vous pouvez déroger à deux exigences seulement, la configuration sécurisée par
+  défaut et la gratuité des mises à jour de sécurité. Tout le reste s'applique.
 - **« On a déjà le marquage CE machines. »** Les deux règlements s'ajoutent. Ils se
   recoupent toutefois : le travail fait pour le CRA aide à couvrir les exigences
   de cybersécurité du règlement Machines.
@@ -74,7 +77,12 @@ flowchart LR
   B1["Beckhoff<br/><i>corrige, publie</i>"] --> C1["CERT@VDE<br/><i>diffuse l'avis</i>"]
   C1 --> F1["Vous<br/><i>vérifiez chaque machine,<br/>décidez, notez</i>"]
   F1 --> U1["Clients<br/><i>mise à jour<br/>ou contournement</i>"]
+  F1 -->|"si exploitée :<br/>alerte sous 24 h"| S1["Autorités<br/><i>CSIRT, ENISA</i>"]
 ```
+
+Si l'avis porte sur une faille activement exploitée, et qu'elle est exploitable sur
+vos machines, vous la notifiez vous aussi : Beckhoff notifie pour son composant,
+vous pour votre machine.
 
 **Cas 2 : vous trouvez la faille dans un composant Beckhoff.**
 
@@ -100,8 +108,8 @@ flowchart TB
 Le dossier de chaque machine contient déjà les schémas électriques et la
 nomenclature des pièces. Ajoutez-y les versions logicielles : build de TwinCAT,
 système (Windows ou TwinCAT/BSD), fonctions TwinCAT installées (références TF),
-firmware des équipements réseau. C'est ce que le CRA appelle une nomenclature des
-logiciels, ou SBOM. Relevez ces versions à la mise en service, et mettez-les à jour
+firmware des équipements réseau. C'est la base de la nomenclature des logiciels, ou
+SBOM, que demande le CRA. Relevez ces versions à la mise en service, et mettez-les à jour
 à chaque intervention.
 
 Une ligne par machine suffit pour commencer :
@@ -118,9 +126,9 @@ Notez les produits sous le nom que Beckhoff utilise dans ses avis, référence
 commerciale comprise : l'avis du serveur HMI parle de `TF2000-HMI-Server`, pas de
 « TwinCAT 3 HMI Server ».
 
-Beckhoff ne publie pas de SBOM de TwinCAT ni de ses PC industriels : ni sa page
-sur la [réglementation][bk-reg], ni sa page d'[avis de sécurité][bk-adv] n'en
-mentionnent. Demandez-le, avec la durée pendant laquelle vos versions recevront
+Nous n'avons pas trouvé de SBOM de TwinCAT ni des PC industriels Beckhoff : ni sa
+page sur la [réglementation][bk-reg], ni sa page d'[avis de sécurité][bk-adv] n'en
+mentionnaient en décembre 2026. Demandez-le, avec la durée pendant laquelle vos versions recevront
 des correctifs : c'est ce qui vous permet de fixer votre propre durée de suivi.
 
 Pour le logiciel que vous développez vous-même, l'[épisode 5](CRA-Dev-05-SBOM-DTRACK.md)
@@ -148,8 +156,10 @@ dans votre inventaire. Python seul, sans dépendance :
 python3 check_advisories.py inventory.json 2025-06-01
 ```
 
+Sortie au 9 décembre 2026 ; elle change à chaque nouvel avis ou mise à jour d'avis :
+
 ```text
-VDE-2025-106  2026-12-04  Beckhoff: XSS Vulnerability in TwinCAT 3 HMI Server
+VDE-2025-106  2026-12-09  Beckhoff: XSS Vulnerability in TwinCAT 3 HMI Server
   CVE : CVE-2025-41768
   Machines à trier : M-2025-003
 VDE-2026-087  2026-11-11  Beckhoff: Exposed IOCTLs with insufficient access control in TcRouter.sys
@@ -171,8 +181,9 @@ Pour chaque machine sortie par le script :
 1. **La version installée est-elle touchée ?** Le dossier machine répond.
 2. **La faille est-elle atteignable sur cette machine ?** Machine isolée ou reliée
    au réseau de l'usine, fonction installée ou non, accès sur place seulement :
-   l'avis TcRouter, par exemple, suppose un attaquant déjà connecté au PC, et
-   l'avis HMI Server un attaquant disposant de droits élevés.
+   l'avis TcRouter, par exemple, demande un accès local au PC, mais un compte ou un
+   processus sans privilèges suffit pour en prendre le contrôle complet ; l'avis
+   HMI Server, lui, demande un attaquant disposant de droits élevés.
 3. **Comment livrer le correctif ?** Sur une machine en production, mettre à jour
    TwinCAT demande en général un arrêt planifié et un essai des fonctions de la
    machine, parfois une nouvelle validation avec le client. Planifiez-le avec lui,
@@ -220,6 +231,7 @@ vous faites chez vos clients.
 | --- | --- |
 | Votre machine est concernée | Article 2, paragraphe 1 |
 | Même une machine unique | Considérant 38 |
+| Machine sur mesure : deux dérogations possibles | Annexe I, partie I, point 2, b), et partie II, point 8 ; considérant 64 |
 | Lien avec le règlement Machines (UE) 2023/1230 | Considérant 53 (sections 1.1.9 et 1.2.1 de son annexe III) |
 | Vous êtes le fabricant | Article 3, point 13 |
 | Vérifier les composants achetés | Article 13, paragraphe 5, et considérant 34 |
@@ -227,6 +239,7 @@ vous faites chez vos clients.
 | Garder une trace écrite | Article 13, paragraphe 7 |
 | Durée de suivi, cinq ans au minimum | Article 13, paragraphe 8 |
 | Alerter les autorités, informer les clients | Article 14, paragraphes 1, 2 et 8 |
+| Faille exploitée dans un composant : vous notifiez aussi | Article 14, paragraphe 1 ; [FAQ de la Commission][faq], obligations de signalement |
 | Machines déjà livrées | Article 69, paragraphes 2 et 3 |
 | Seulement les machines vendues dans l'UE | Article 2 |
 | SBOM | Annexe I, partie II, point 1 |
@@ -240,6 +253,7 @@ sécurité](CRA-Dev-09-Security-Logs.md).*
 croise les avis CSAF de Beckhoff avec un inventaire de machines.*
 
 [cra]: https://eur-lex.europa.eu/eli/reg/2024/2847/oj?locale=fr
+[faq]: https://digital-strategy.ec.europa.eu/en/library/cyber-resilience-act-implementation-frequently-asked-questions
 [bk-reg]: https://www.beckhoff.com/en-en/cybersecurity/regulations-and-standards/
 [bk-adv]: https://infosys.beckhoff.com/content/1033/ipc_security/216172783089841163.html
 [certvde]: https://certvde.com/en/
