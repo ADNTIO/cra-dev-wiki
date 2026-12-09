@@ -7,78 +7,52 @@ description: >-
 
 # Beckhoff fixes TwinCAT, not your machines: track your suppliers' advisories
 
-> **CRA & Dev #10** · ["CRA & Dev" series](index.md) · Reading time: about 7 min · Automation, Python ·
+> **CRA & Dev #10** · ["CRA & Dev" series](index.md) · Reading time: about 6 min · Automation, Python ·
 > Example: [`examples/10-composants-beckhoff`](https://github.com/ADNTIO/cra-dev-wiki/tree/main/examples/10-composants-beckhoff)
 
+## What the CRA requires
+
 You build special-purpose machines. In the control cabinet: a Beckhoff industrial
-PC, TwinCAT, an HMI server, a remote maintenance router. Your know-how is the
-process, the mechanics and the PLC program. The rest, you buy.
+PC, TwinCAT, an HMI server, a remote maintenance router. One day, Beckhoff publishes
+a security advisory on TwinCAT, and the same question comes up in engineering and in
+after-sales service: is it up to Beckhoff, or up to us?
 
-One day, Beckhoff publishes a security advisory on TwinCAT. In engineering and in
-after-sales service, the same question comes up:
+For the [Cyber Resilience Act][cra], it is up to you. A machine that contains a PC
+or a PLC connected to a network, the plant network, a SCADA system or a remote
+maintenance router, is covered (Article 2(1)). You sell it under your own name: you
+are its manufacturer, bought-in components included (Article 3, point 13). The
+regulation requires you to:
 
-> is it up to Beckhoff, or up to us?
+- **check what you integrate**: a bought-in component must not weaken the machine's
+  security (Article 13(5));
+- **track vulnerabilities across the whole machine**, TwinCAT included, and keep a
+  written record of what you decide (Article 13(7));
+- **tell the supplier** if you find a flaw in their component yourself, and fix it
+  in your machine (Article 13(6));
+- **keep this up for the machine's expected lifetime**, five years at least
+  (Article 13(8));
+- **alert the authorities if a flaw is being exploited** by attackers: a first
+  alert within 24 hours, then a follow-up, and inform the affected customers
+  (Article 14(1), (2) and (8)).
 
-## What the CRA changes for you
-
-### Your machine is covered
-
-The [Cyber Resilience Act][cra] (CRA) is the European regulation on product
-cybersecurity. If your machine contains a PC or a PLC connected to a network, the
-plant network, a SCADA system or a remote maintenance router, it is covered.
-
-Two frequent questions:
-
-- **"It's a one-off machine."** The CRA also applies to one-off machines, not only
-  to series production. A machine designed for one specific business customer may,
-  however, be a "tailor-made" product: by explicit agreement with that customer, you
-  may deviate from two requirements only, the secure by default configuration and
-  free security updates. Everything else applies.
-- **"We already have the CE marking for machinery."** The two regulations add up.
-  They do overlap, though: the work done for the CRA helps cover the cybersecurity
-  requirements of the Machinery Regulation.
-
-### You are the manufacturer
-
-You sell the machine under your own name: for the CRA, you are its manufacturer,
-bought-in components included. In practice:
-
-- **Check what you integrate**: a bought-in component must not weaken the
-  machine's security.
-- **Track vulnerabilities across the whole machine**, TwinCAT included, and keep a
-  written record of what you decide.
-- **Tell the supplier** if you find a flaw in their component yourself, and fix it
-  in your machine.
-- **Keep this up for the machine's expected lifetime**, five years at least.
-- **Alert the authorities if a flaw is being exploited** by attackers: a first
-  alert within 24 hours, then a follow-up. And inform the affected customers.
-
-A machine often runs for fifteen or twenty years. The end-of-support date of your
-TwinCAT version therefore concerns you directly.
-
-### What about machines already delivered?
-
-For machines delivered before 11 December 2027, only one obligation already
-applies: alerting the authorities if a flaw is being exploited. The rest applies to
-machines delivered after that date, or substantially modified. Monitoring, however,
-works the same way for the whole fleet.
-
-### Who does what
-
-Beckhoff fixes TwinCAT and publishes the advisory. But its fix does not reach the
-machines you delivered by itself.
+For machines delivered before 11 December 2027, only that last obligation applies,
+and it applies already. The rest applies to machines delivered after that date, or
+substantially modified (Article 69(2) and (3)).
 
 ![Case 1, Beckhoff publishes an advisory: Beckhoff fixes and publishes, CERT@VDE distributes, you check each machine and decide, your customers update; if the flaw is exploited, you alert the authorities within 24 hours. Case 2, you find the flaw: you tell Beckhoff in every case and, if the flaw is exploited, you alert the authorities within 24 hours and inform the affected customers.](images/beckhoff-qui-fait-quoi.svg)
 
-If the advisory concerns an actively exploited flaw, and it is exploitable on your
-machines, you notify it too: Beckhoff notifies for its component, you for your
-machine.
+If Beckhoff's advisory concerns an actively exploited flaw, and it is exploitable on
+your machines, you notify it too: Beckhoff notifies for its component, you for your
+machine (Article 14(1); [Commission FAQ][faq]).
 
 ## The classic trap
 
-- "Beckhoff takes care of it." Beckhoff fixes its product, not your installed base.
+- "Beckhoff takes care of it." Beckhoff fixes TwinCAT and publishes the advisory,
+  but its fix does not reach the machines you delivered by itself.
 - "The machine has been accepted, it's the customer's problem now." The customer
-  operates it, but you remain the manufacturer for the whole support period.
+  operates it, but you remain the manufacturer for the whole support period. A
+  machine often runs for fifteen or twenty years: the end-of-support date of your
+  TwinCAT version concerns you directly.
 - Nobody knows which TwinCAT version runs on the machine delivered three years ago:
   that information stayed in the commissioning engineer's head.
 
@@ -89,7 +63,7 @@ machine.
 Each machine file already holds the electrical drawings and the parts list. Add the
 software versions: TwinCAT build, operating system (Windows or TwinCAT/BSD),
 installed TwinCAT functions (TF order numbers), firmware of network devices. This
-is the basis of the software bill of materials, or SBOM, that the CRA requires.
+is the basis of the software bill of materials, or SBOM, that the CRA requires (Annex I, Part II, point 1).
 Record these versions at commissioning, and update them at every service visit.
 
 One line per machine is enough to start:
@@ -191,39 +165,24 @@ made for exactly this.
 
 ## Three things to know
 
-1. **You are the manufacturer of the machine**, even a one-off, even if almost
-   everything comes from Beckhoff. The CRA does not shift your responsibility to
-   your suppliers.
-2. **Monitoring starts with the machine file.** An advisory is useless if you do not
-   know which machines carry the affected version.
-3. **The CRA only covers machines sold in the EU.** A machine sold only in
-   Switzerland is out of scope, but the good practice is the same.
+1. **A one-off machine is covered too**: the requirements apply to each product,
+   whether made as a single unit or in series (Recital 38). If it is tailor-made
+   for a business customer, you may, by explicit agreement with them, deviate from
+   two requirements only: the secure by default configuration and free security
+   updates (Annex I, Part I, point 2(b), and Part II, point 8).
+2. **The CE marking for machinery is not enough.** The CRA and the Machinery
+   Regulation (EU) 2023/1230 add up. They do overlap, though: the work done for the
+   CRA helps cover the cybersecurity requirements of the Machinery Regulation
+   (Recital 53).
+3. **The CRA only covers machines sold in the EU** (Article 2). A machine sold only
+   in Switzerland is not covered, but the good practice stays the same.
 
-## Key takeaway
+## Takeaway
 
 Beckhoff publishes its security advisories in a standard, machine-readable format.
 Three things are left to you: record in each machine file what runs in the cabinet, read
 advisories as they come, and decide for each one, in writing, what you do at your
 customers' sites.
-
-## The texts, for further reading
-
-| What the article says | Where it is in the CRA |
-| --- | --- |
-| Your machine is covered | Article 2(1) |
-| Even a one-off machine | Recital 38 |
-| Tailor-made machine: two possible deviations | Annex I, Part I, point 2(b), and Part II, point 8; Recital 64 |
-| Link with the Machinery Regulation (EU) 2023/1230 | Recital 53 (sections 1.1.9 and 1.2.1 of its Annex III) |
-| You are the manufacturer | Article 3, point 13 |
-| Check bought-in components | Article 13(5) and recital 34 |
-| Tell the supplier | Article 13(6) |
-| Keep a written record | Article 13(7) |
-| Support period, five years at least | Article 13(8) |
-| Alert the authorities, inform customers | Article 14(1), (2) and (8) |
-| Exploited flaw in a component: you notify too | Article 14(1); [Commission FAQ][faq], reporting obligations |
-| Machines already delivered | Article 69(2) and (3) |
-| Only machines sold in the EU | Article 2 |
-| SBOM | Annex I, Part II, point 1 |
 
 ---
 

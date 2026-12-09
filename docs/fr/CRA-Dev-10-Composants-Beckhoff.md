@@ -7,80 +7,53 @@ description: >-
 
 # Beckhoff corrige TwinCAT, pas vos machines : suivez les avis de vos fournisseurs
 
-> **CRA & Dev #10** · [Série « CRA & Dev »](index.md) · Lecture : environ 7 min · Automatisme, Python ·
+> **CRA & Dev #10** · [Série « CRA & Dev »](index.md) · Lecture : environ 6 min · Automatisme, Python ·
 > Exemple : [`examples/10-composants-beckhoff`](https://github.com/ADNTIO/cra-dev-wiki/tree/main/examples/10-composants-beckhoff)
 
+## Ce que demande le CRA
+
 Vous construisez des machines spéciales. Dans l'armoire : un PC industriel Beckhoff,
-TwinCAT, un serveur HMI, un routeur de télémaintenance. Votre savoir-faire, c'est le
-process, la mécanique et le programme automate. Le reste, vous l'achetez.
+TwinCAT, un serveur HMI, un routeur de télémaintenance. Un jour, Beckhoff publie un
+avis de sécurité sur TwinCAT, et la même question tombe au bureau d'études comme au
+SAV : c'est à Beckhoff de s'en occuper, ou à nous ?
 
-Un jour, Beckhoff publie un avis de sécurité sur TwinCAT. Au bureau d'études comme
-au SAV, la même question tombe :
+Pour le [Cyber Resilience Act][cra], c'est à vous. Une machine qui contient un PC ou
+un automate relié à un réseau, celui de l'usine, une supervision ou un routeur de
+télémaintenance, est concernée (article 2, paragraphe 1). Vous la vendez sous votre
+nom : vous en êtes le fabricant, composants achetés compris (article 3, point 13).
+Le règlement vous demande de :
 
-> c'est à Beckhoff de s'en occuper, ou à nous ?
+- **vérifier ce que vous intégrez** : un composant acheté ne doit pas affaiblir la
+  sécurité de la machine (article 13, paragraphe 5) ;
+- **suivre les failles de toute la machine**, TwinCAT compris, et garder une trace
+  écrite de ce que vous décidez (article 13, paragraphe 7) ;
+- **prévenir le fournisseur** si vous trouvez vous-même une faille dans son
+  composant, et la corriger dans votre machine (article 13, paragraphe 6) ;
+- **assurer ce suivi pendant la durée de vie prévue de la machine**, cinq ans au
+  minimum (article 13, paragraphe 8) ;
+- **alerter les autorités si une faille est exploitée** par des attaquants : une
+  première alerte sous 24 heures, puis un suivi, et prévenir les clients touchés
+  (article 14, paragraphes 1, 2 et 8).
 
-## Ce que le CRA change pour vous
-
-### Votre machine est concernée
-
-Le [Cyber Resilience Act][cra] (CRA) est le règlement européen sur la cybersécurité
-des produits. Si votre machine contient un PC ou un automate relié à un réseau,
-celui de l'usine, une supervision ou un routeur de télémaintenance, elle est
-concernée.
-
-Deux questions fréquentes :
-
-- **« C'est une machine unique. »** Le CRA s'applique aussi aux pièces uniques, pas
-  seulement aux séries. Une machine conçue pour un client professionnel précis peut
-  toutefois être un produit « sur mesure » : par accord explicite avec ce client,
-  vous pouvez déroger à deux exigences seulement, la configuration sécurisée par
-  défaut et la gratuité des mises à jour de sécurité. Tout le reste s'applique.
-- **« On a déjà le marquage CE machines. »** Les deux règlements s'ajoutent. Ils se
-  recoupent toutefois : le travail fait pour le CRA aide à couvrir les exigences
-  de cybersécurité du règlement Machines.
-
-### C'est vous le fabricant
-
-Vous vendez la machine sous votre nom : pour le CRA, vous en êtes le fabricant,
-composants achetés compris. Concrètement :
-
-- **Vérifier ce que vous intégrez** : un composant acheté ne doit pas affaiblir la
-  sécurité de la machine.
-- **Suivre les failles de toute la machine**, TwinCAT compris, et garder une trace
-  écrite de ce que vous décidez.
-- **Prévenir le fournisseur** si vous trouvez vous-même une faille dans son
-  composant, et la corriger dans votre machine.
-- **Assurer ce suivi pendant la durée de vie prévue de la machine**, cinq ans au
-  minimum.
-- **Alerter les autorités si une faille est exploitée** par des attaquants : une
-  première alerte sous 24 heures, puis un suivi. Et prévenir les clients touchés.
-
-Une machine tourne souvent quinze ou vingt ans. La date de fin de support de votre
-version de TwinCAT vous concerne donc directement.
-
-### Et les machines déjà livrées ?
-
-Pour les machines livrées avant le 11 décembre 2027, une seule obligation
-s'applique déjà : alerter les autorités si une faille est exploitée. Le reste vaut
-pour les machines livrées après cette date, ou fortement modifiées. La veille, elle,
-se fait de la même façon pour tout le parc.
-
-### Qui fait quoi
-
-Beckhoff corrige TwinCAT et publie l'avis. Mais son correctif n'arrive pas tout seul
-dans les machines que vous avez livrées.
+Pour les machines livrées avant le 11 décembre 2027, seule cette dernière obligation
+s'applique, et elle s'applique déjà. Le reste vaut pour les machines livrées après
+cette date, ou fortement modifiées (article 69, paragraphes 2 et 3).
 
 ![Cas 1, Beckhoff publie un avis : Beckhoff corrige et publie, CERT@VDE diffuse, vous vérifiez chaque machine et décidez, vos clients mettent à jour ; si la faille est exploitée, vous alertez les autorités sous 24 heures. Cas 2, vous trouvez la faille : vous prévenez Beckhoff dans tous les cas et, si la faille est exploitée, vous alertez les autorités sous 24 heures et informez les clients touchés.](images/beckhoff-qui-fait-quoi.svg)
 
-Si l'avis porte sur une faille activement exploitée, et qu'elle est exploitable sur
-vos machines, vous la notifiez vous aussi : Beckhoff notifie pour son composant,
-vous pour votre machine.
+Si l'avis de Beckhoff porte sur une faille activement exploitée, et qu'elle est
+exploitable sur vos machines, vous la notifiez vous aussi : Beckhoff notifie pour
+son composant, vous pour votre machine (article 14, paragraphe 1 ;
+[FAQ de la Commission][faq]).
 
 ## Le piège classique
 
-- « Beckhoff s'en occupe. » Beckhoff corrige son produit, pas votre parc.
+- « Beckhoff s'en occupe. » Beckhoff corrige TwinCAT et publie l'avis, mais son
+  correctif n'arrive pas tout seul dans les machines que vous avez livrées.
 - « La machine est réceptionnée, c'est le client qui gère. » Le client l'exploite,
-  mais vous restez le fabricant pendant toute la durée de suivi.
+  mais vous restez le fabricant pendant toute la durée de suivi. Une machine tourne
+  souvent quinze ou vingt ans : la date de fin de support de votre version de
+  TwinCAT vous concerne directement.
 - Personne ne sait quelle version de TwinCAT tourne sur la machine livrée il y a
   trois ans : l'information est restée dans la tête du metteur en service.
 
@@ -92,7 +65,7 @@ Le dossier de chaque machine contient déjà les schémas électriques et la
 nomenclature des pièces. Ajoutez-y les versions logicielles : build de TwinCAT,
 système (Windows ou TwinCAT/BSD), fonctions TwinCAT installées (références TF),
 firmware des équipements réseau. C'est la base de la nomenclature des logiciels, ou
-SBOM, que demande le CRA. Relevez ces versions à la mise en service, et mettez-les
+SBOM, que demande le CRA (annexe I, partie II, point 1). Relevez ces versions à la mise en service, et mettez-les
 à jour à chaque intervention.
 
 Une ligne par machine suffit pour commencer :
@@ -195,12 +168,19 @@ exactement à ça.
 
 ## Trois choses à savoir
 
-1. **Vous êtes le fabricant de la machine**, même unique, même si presque tout vient
-   de Beckhoff. Le CRA ne transfère pas votre responsabilité à vos fournisseurs.
-2. **La veille commence au dossier machine.** Un avis ne sert à rien si vous ne
-   savez pas quelles machines portent la version touchée.
-3. **Le CRA ne vise que les machines vendues dans l'UE.** Une machine vendue
-   seulement en Suisse n'est pas concernée, mais la bonne pratique reste la même.
+1. **Une machine unique est concernée aussi** : les exigences valent pour chaque
+   produit, « fabriqué individuellement ou produit en série » (considérant 38). Si
+   elle est conçue sur mesure pour un client professionnel, vous pouvez, par accord
+   explicite avec lui, déroger à deux exigences seulement : la configuration
+   sécurisée par défaut et la gratuité des mises à jour de sécurité (annexe I,
+   partie I, point 2, b), et partie II, point 8).
+2. **Le marquage CE machines ne suffit pas.** Le CRA et le règlement Machines
+   (UE) 2023/1230 s'ajoutent. Ils se recoupent toutefois : le travail fait pour le
+   CRA aide à couvrir les exigences de cybersécurité du règlement Machines
+   (considérant 53).
+3. **Le CRA ne vise que les machines vendues dans l'UE** (article 2). Une machine
+   vendue seulement en Suisse n'est pas concernée, mais la bonne pratique reste la
+   même.
 
 ## À retenir
 
@@ -208,25 +188,6 @@ Beckhoff publie ses avis de sécurité dans un format standard, lisible par mach
 Il vous reste trois gestes : noter dans chaque dossier machine ce qui tourne dans
 l'armoire, lire les avis au fil de l'eau, et décider pour chacun, par écrit, ce que
 vous faites chez vos clients.
-
-## Les textes, pour aller plus loin
-
-| Ce que dit l'article | Où c'est écrit dans le CRA |
-| --- | --- |
-| Votre machine est concernée | Article 2, paragraphe 1 |
-| Même une machine unique | Considérant 38 |
-| Machine sur mesure : deux dérogations possibles | Annexe I, partie I, point 2, b), et partie II, point 8 ; considérant 64 |
-| Lien avec le règlement Machines (UE) 2023/1230 | Considérant 53 (sections 1.1.9 et 1.2.1 de son annexe III) |
-| Vous êtes le fabricant | Article 3, point 13 |
-| Vérifier les composants achetés | Article 13, paragraphe 5, et considérant 34 |
-| Prévenir le fournisseur | Article 13, paragraphe 6 |
-| Garder une trace écrite | Article 13, paragraphe 7 |
-| Durée de suivi, cinq ans au minimum | Article 13, paragraphe 8 |
-| Alerter les autorités, informer les clients | Article 14, paragraphes 1, 2 et 8 |
-| Faille exploitée dans un composant : vous notifiez aussi | Article 14, paragraphe 1 ; [FAQ de la Commission][faq], obligations de signalement |
-| Machines déjà livrées | Article 69, paragraphes 2 et 3 |
-| Seulement les machines vendues dans l'UE | Article 2 |
-| SBOM | Annexe I, partie II, point 1 |
 
 ---
 
