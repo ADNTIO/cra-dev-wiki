@@ -52,8 +52,15 @@ attackers took over at least 75 Unitronics PLCs in the United States, 34 of them
 water systems: they were reachable from the internet, with the default password or
 no password. The attackers erased the program and loaded their own, empty one: the
 installations stopped working as intended. These PLCs are sometimes resold under
-other brands ([CISA advisory][cisa]). Without the list of what runs in each control
-cabinet, there is no way to know that such an advisory concerns you.
+other brands ([CISA advisory][cisa]).
+
+No Beckhoff advisory reports an attack of this kind, but its advisories describe
+what would make one possible. A crafted network packet was enough to stop a TwinCAT
+controller using the Profinet driver, with no password, until it was restarted
+([VDE-2019-019][vde-pn]). More recently, an authenticated user could run their own
+commands on an industrial PC, remotely, through the Device Manager web interface
+([VDE-2025-092][vde-dm]). Both flaws are fixed: you still need to know which
+delivered machines carry the affected version.
 
 Among machine builders, three sentences keep coming back:
 
@@ -205,6 +212,8 @@ in French.*
 
 [cra]: https://eur-lex.europa.eu/eli/reg/2024/2847/oj?locale=en
 [cisa]: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a
+[vde-pn]: https://certvde.com/en/advisories/VDE-2019-019/
+[vde-dm]: https://certvde.com/en/advisories/VDE-2025-092/
 [faq]: https://digital-strategy.ec.europa.eu/en/library/cyber-resilience-act-implementation-frequently-asked-questions
 [bk-reg]: https://www.beckhoff.com/en-en/cybersecurity/regulations-and-standards/
 [bk-adv]: https://infosys.beckhoff.com/content/1033/ipc_security/216172783089841163.html
