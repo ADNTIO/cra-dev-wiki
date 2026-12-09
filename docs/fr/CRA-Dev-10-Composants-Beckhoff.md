@@ -48,6 +48,17 @@ son composant, vous pour votre machine (article 14, paragraphe 1 ;
 
 ## Le piège classique
 
+L'exemple vient d'un autre fabricant d'automates. Entre novembre 2023 et janvier
+2024, des attaquants ont pris la main sur au moins 75 automates Unitronics aux
+États-Unis, dont 34 dans des réseaux d'eau : ils étaient joignables depuis internet,
+avec le mot de passe par défaut ou sans mot de passe. Les attaquants ont effacé le
+programme et chargé le leur, vide : les installations ont cessé de fonctionner
+comme prévu. Ces automates sont parfois revendus sous d'autres marques
+([avis de la CISA][cisa]). Sans la liste de ce qui tourne dans chaque armoire,
+impossible de savoir qu'un tel avis vous concerne.
+
+Chez les constructeurs de machines, trois phrases reviennent :
+
 - « Beckhoff s'en occupe. » Beckhoff corrige TwinCAT et publie l'avis, mais son
   correctif n'arrive pas tout seul dans les machines que vous avez livrées.
 - « La machine est réceptionnée, c'est le client qui gère. » Le client l'exploite,
@@ -198,6 +209,7 @@ sécurité](CRA-Dev-09-Security-Logs.md).*
 croise les avis CSAF de Beckhoff avec un inventaire de machines.*
 
 [cra]: https://eur-lex.europa.eu/eli/reg/2024/2847/oj?locale=fr
+[cisa]: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a
 [faq]: https://digital-strategy.ec.europa.eu/en/library/cyber-resilience-act-implementation-frequently-asked-questions
 [bk-reg]: https://www.beckhoff.com/en-en/cybersecurity/regulations-and-standards/
 [bk-adv]: https://infosys.beckhoff.com/content/1033/ipc_security/216172783089841163.html

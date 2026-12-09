@@ -47,6 +47,16 @@ machine (Article 14(1); [Commission FAQ][faq]).
 
 ## The classic trap
 
+The example comes from another PLC vendor. Between November 2023 and January 2024,
+attackers took over at least 75 Unitronics PLCs in the United States, 34 of them in
+water systems: they were reachable from the internet, with the default password or
+no password. The attackers erased the program and loaded their own, empty one: the
+installations stopped working as intended. These PLCs are sometimes resold under
+other brands ([CISA advisory][cisa]). Without the list of what runs in each control
+cabinet, there is no way to know that such an advisory concerns you.
+
+Among machine builders, three sentences keep coming back:
+
 - "Beckhoff takes care of it." Beckhoff fixes TwinCAT and publishes the advisory,
   but its fix does not reach the machines you delivered by itself.
 - "The machine has been accepted, it's the customer's problem now." The customer
@@ -194,6 +204,7 @@ Beckhoff's CSAF advisories against an inventory of machines. The example's READM
 in French.*
 
 [cra]: https://eur-lex.europa.eu/eli/reg/2024/2847/oj?locale=en
+[cisa]: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a
 [faq]: https://digital-strategy.ec.europa.eu/en/library/cyber-resilience-act-implementation-frequently-asked-questions
 [bk-reg]: https://www.beckhoff.com/en-en/cybersecurity/regulations-and-standards/
 [bk-adv]: https://infosys.beckhoff.com/content/1033/ipc_security/216172783089841163.html
