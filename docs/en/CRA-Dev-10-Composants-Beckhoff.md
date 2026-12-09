@@ -107,8 +107,7 @@ Each machine file already holds the electrical drawings and the parts list. Add 
 software versions: TwinCAT build, operating system (Windows or TwinCAT/BSD),
 installed TwinCAT functions (TF order numbers), firmware of network devices. This
 is the basis of the software bill of materials, or SBOM, that the CRA requires.
-Record these versions
-at commissioning, and update them at every service visit.
+Record these versions at commissioning, and update them at every service visit.
 
 One line per machine is enough to start:
 
@@ -126,8 +125,8 @@ Server".
 
 We found no SBOM for TwinCAT or Beckhoff's industrial PCs: neither its
 [regulations page][bk-reg] nor its [security advisories page][bk-adv] mentioned one
-in December 2026. Ask for it, together with how long your versions will receive security fixes: that
-is what lets you set your own support period.
+in December 2026. Ask for it, together with how long your versions will receive
+security fixes: that is what lets you set your own support period.
 
 For the software you develop yourself, [episode 5](CRA-Dev-05-SBOM-DTRACK.md) shows
 how to monitor its SBOM with Dependency-Track.

@@ -109,8 +109,8 @@ Le dossier de chaque machine contient déjà les schémas électriques et la
 nomenclature des pièces. Ajoutez-y les versions logicielles : build de TwinCAT,
 système (Windows ou TwinCAT/BSD), fonctions TwinCAT installées (références TF),
 firmware des équipements réseau. C'est la base de la nomenclature des logiciels, ou
-SBOM, que demande le CRA. Relevez ces versions à la mise en service, et mettez-les à jour
-à chaque intervention.
+SBOM, que demande le CRA. Relevez ces versions à la mise en service, et mettez-les
+à jour à chaque intervention.
 
 Une ligne par machine suffit pour commencer :
 
@@ -128,8 +128,9 @@ commerciale comprise : l'avis du serveur HMI parle de `TF2000-HMI-Server`, pas d
 
 Nous n'avons pas trouvé de SBOM de TwinCAT ni des PC industriels Beckhoff : ni sa
 page sur la [réglementation][bk-reg], ni sa page d'[avis de sécurité][bk-adv] n'en
-mentionnaient en décembre 2026. Demandez-le, avec la durée pendant laquelle vos versions recevront
-des correctifs : c'est ce qui vous permet de fixer votre propre durée de suivi.
+mentionnaient en décembre 2026. Demandez-le, avec la durée pendant laquelle vos
+versions recevront des correctifs : c'est ce qui vous permet de fixer votre propre
+durée de suivi.
 
 Pour le logiciel que vous développez vous-même, l'[épisode 5](CRA-Dev-05-SBOM-DTRACK.md)
 montre comment surveiller son SBOM avec Dependency-Track.
